@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WaniKani Review Blocker - Settings</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 10px;
+      font-size: 2.5em;
+    }
+
+    .subtitle {
+      color: #666;
+      margin-bottom: 30px;
+      font-size: 1.1em;
+    }
+
+    .section {
+      margin-bottom: 30px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .section:last-child {
+      border-bottom: none;
+    }
+
+    .section-title {
+      font-size: 1.5em;
+      color: #333;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-description {
+      color: #666;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 8px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 1em;
+      transition: border-color 0.3s;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+      font-family: monospace;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+    }
+
+    .checkbox-group label {
+      margin-bottom: 0;
+      cursor: pointer;
+      font-weight: normal;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .input-row .form-group {
+      flex: 1;
+    }
+
+    .btn {
+      padding: 12px 30px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+      background: #667eea;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #5568d3;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: #667eea;
+      border: 2px solid #667eea;
+    }
+
+    .btn-secondary:hover {
+      background: #f8f9fa;
+    }
+
+    .save-section {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin-top: 40px;
+    }
+
+    .status-message {
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 20px;
+      text-align: center;
+      font-weight: 600;
+      display: none;
+    }
+
+    .status-message.success {
+      background: #4caf50;
+      color: white;
+    }
+
+    .status-message.error {
+      background: #f44336;
+      color: white;
+    }
+
+    .help-text {
+      font-size: 0.9em;
+      color: #999;
+      margin-top: 5px;
+    }
+
+    .api-key-link {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .api-key-link:hover {
+      text-decoration: underline;
+    }
+
+    .whitelist-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 10px;
+      background: #f8f9fa;
+      border-radius: 8px;
+    }
+
+    .whitelist-item span {
+      flex: 1;
+    }
+
+    .whitelist-item button {
+      padding: 5px 15px;
+      background: #f44336;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.9em;
+    }
+
+    .whitelist-item button:hover {
+      background: #d32f2f;
+    }
+
+    #whitelist-container {
+      margin-bottom: 15px;
+    }
+
+    .add-whitelist {
+      display: flex;
+      gap: 10px;
+    }
+
+    .add-whitelist input {
+      flex: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>⚙️ WaniKani Review Blocker Settings</h1>
+    <p class="subtitle">Configure your extension to stay motivated with your Japanese studies</p>
+
+    <!-- API Key Section -->
+    <div class="section">
+      <h2 class="section-title">🔑 WaniKani API Key</h2>
+      <p class="section-description">
+        Enter your WaniKani API key to enable the extension. You can generate a new API key from your
+        <a href="https://www.wanikani.com/settings/personal_access_tokens" target="_blank" class="api-key-link">
+          WaniKani Settings
+        </a>.
+      </p>
+
+      <div class="form-group">
+        <label for="api-key">API Key</label>
+        <input type="text" id="api-key" placeholder="Enter your WaniKani API key">
+        <p class="help-text">Your API key is stored securely and only used to check your review status</p>
+      </div>
+    </div>
+
+    <!-- Review Settings -->
+    <div class="section">
+      <h2 class="section-title">📝 Review Settings</h2>
+      <p class="section-description">Configure when websites should be blocked based on available reviews</p>
+
+      <div class="checkbox-group">
+        <input type="checkbox" id="block-on-reviews">
+        <label for="block-on-reviews">Block websites when reviews are available</label>
+      </div>
+
+      <div class="input-row">
+        <div class="form-group">
+          <label for="min-reviews">Minimum Reviews (0 = any)</label>
+          <input type="number" id="min-reviews" min="0" value="0">
+          <p class="help-text">Only block if at least this many reviews available</p>
+        </div>
+
+        <div class="form-group">
+          <label for="max-reviews">Maximum Reviews (0 = no limit)</label>
+          <input type="number" id="max-reviews" min="0" value="0">
+          <p class="help-text">Always block if this many or more reviews available</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lesson Settings -->
+    <div class="section">
+      <h2 class="section-title">📚 Lesson Settings</h2>
+      <p class="section-description">Configure when websites should be blocked based on available lessons</p>
+
+      <div class="checkbox-group">
+        <input type="checkbox" id="block-on-lessons">
+        <label for="block-on-lessons">Block websites when lessons are available</label>
+      </div>
+
+      <div class="input-row">
+        <div class="form-group">
+          <label for="min-lessons">Minimum Lessons (0 = any)</label>
+          <input type="number" id="min-lessons" min="0" value="0">
+          <p class="help-text">Only block if at least this many lessons available</p>
+        </div>
+
+        <div class="form-group">
+          <label for="max-lessons">Maximum Lessons (0 = no limit)</label>
+          <input type="number" id="max-lessons" min="0" value="0">
+          <p class="help-text">Always block if this many or more lessons available</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Exemption Settings -->
+    <div class="section">
+      <h2 class="section-title">⏰ Recent Reviews Exemption</h2>
+      <p class="section-description">
+        Don't block websites if you've recently completed enough reviews
+      </p>
+
+      <div class="checkbox-group">
+        <input type="checkbox" id="exemption-enabled">
+        <label for="exemption-enabled">Enable recent reviews exemption</label>
+      </div>
+
+      <div class="input-row">
+        <div class="form-group">
+          <label for="exemption-count">Reviews Required</label>
+          <input type="number" id="exemption-count" min="1" value="10">
+          <p class="help-text">Number of reviews to complete</p>
+        </div>
+
+        <div class="form-group">
+          <label for="exemption-time">Time Window (minutes)</label>
+          <input type="number" id="exemption-time" min="1" value="60">
+          <p class="help-text">Within this time period</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Whitelist Settings -->
+    <div class="section">
+      <h2 class="section-title">✅ Website Whitelist</h2>
+      <p class="section-description">
+        Add websites that should never be blocked (supports wildcards like *.example.com)
+      </p>
+
+      <div id="whitelist-container"></div>
+
+      <div class="add-whitelist">
+        <input type="text" id="new-whitelist-domain" placeholder="example.com or *.example.com">
+        <button class="btn btn-secondary" id="add-whitelist-btn">Add</button>
+      </div>
+    </div>
+
+    <!-- Save Section -->
+    <div class="save-section">
+      <button class="btn btn-primary" id="save-btn">Save Settings</button>
+      <button class="btn btn-secondary" id="test-api-btn">Test API Connection</button>
+    </div>
+
+    <div id="status-message" class="status-message"></div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
